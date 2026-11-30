@@ -4,6 +4,17 @@
 
 </div>
 
+<!-- STUDIO -->
+<div style="background:#0d0d0d;border:1px solid #252525;border-radius:10px;overflow:hidden;margin-bottom:12px">
+
+<div style="padding:12px 3% 10px;border-bottom:1px solid #1e1e1e">
+<h3 style="margin:0;white-space:nowrap;font-size:1em"><span style="color:#00e5a0">// </span>studio</h3>
+</div>
+
+<img src="pilot16-studio.jpg" alt="Pilot16 Studio" width="100%" />
+
+</div>
+
 <!-- SOCIALS -->
 <div style="background:#0d0d0d;border:1px solid #252525;border-radius:10px;overflow:hidden;margin-bottom:12px">
 
