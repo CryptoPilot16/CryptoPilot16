@@ -11,7 +11,7 @@
 <h3 style="margin:0;white-space:nowrap;font-size:1em"><span style="color:#00e5a0">// </span>studio</h3>
 </div>
 
-<p align="center"><img src="pilot16-studio.jpg" alt="Pilot16 Studio" width="78%" /></p>
+<p align="center"><img src="pilot16-studio-logo.png" alt="Pilot16 Studio" width="44%" /></p>
 
 </div>
 
