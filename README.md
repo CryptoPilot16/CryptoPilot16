@@ -4,13 +4,6 @@
 
 </div>
 
-<!-- STUDIO -->
-<div style="background:#0d0d0d;border:1px solid #252525;border-radius:10px;overflow:hidden;margin-bottom:12px">
-
-<p align="center"><img src="pilot16-studio-logo.png" alt="Pilot16 Studio" width="22%" /></p>
-
-</div>
-
 <!-- SOCIALS -->
 <div style="background:#0d0d0d;border:1px solid #252525;border-radius:10px;overflow:hidden;margin-bottom:12px">
 
