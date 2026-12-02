@@ -33,4 +33,20 @@
 
 </div>
 
+<!-- PROJECTS -->
+<div style="background:#0d0d0d;border:1px solid #252525;border-radius:10px;overflow:hidden;margin-bottom:12px">
+
+<div style="padding:12px 3% 10px;border-bottom:1px solid #1e1e1e">
+<h3 style="margin:0;white-space:nowrap;font-size:1em"><span style="color:#00e5a0">// </span>projects</h3>
+</div>
+
+<div style="padding:14px 20px">
+<!-- PROJECT-STATS:START -->
+<img src="https://img.shields.io/badge/28%20projects-000000?style=flat-square" height="34" alt="28 projects" />&nbsp;&nbsp;
+<img src="https://img.shields.io/badge/~1.55M%20lines%20of%20code-000000?style=flat-square" height="34" alt="~1.55M lines of code" />
+<!-- PROJECT-STATS:END -->
+</div>
+
+</div>
+
 <br>

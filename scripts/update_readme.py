@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Auto-update the projects table and tech stack in README.md using GitHub API."""
+"""Auto-update README.md's project totals (and the projects table and tech stack, where the README has them)
+using the GitHub API."""
 
 import hashlib
 import json
@@ -658,8 +659,25 @@ def build_tech_stack_table(projects_data):
     return "\n".join(html)
 
 
+PROJECT_STATS_START = "<!-- PROJECT-STATS:START -->"
+PROJECT_STATS_END = "<!-- PROJECT-STATS:END -->"
+
+
+def build_project_stats(count, total_fmt):
+    """The README's "// projects" line: two badges, the number of projects and their total lines of code."""
+    def badge(text):
+        # shields.io reads "-" and "_" in a badge's text as separators unless they are doubled
+        path = urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="~.")
+        return (f'<img src="https://img.shields.io/badge/{path}-000000?style=flat-square" '
+                f'height="34" alt="{html.escape(text)}" />')
+    return (f"{PROJECT_STATS_START}\n"
+            f"{badge(f'{count} projects')}&nbsp;&nbsp;\n"
+            f"{badge(f'{total_fmt} lines of code')}\n"
+            f"{PROJECT_STATS_END}")
+
+
 def update_readme(projects_data):
-    """Replace tech stack and projects table in README.md."""
+    """Replace the project totals, and the tech stack and projects table where the README still has them."""
     readme_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "README.md")
     with open(readme_path, "r") as f:
         content = f.read()
@@ -709,6 +727,14 @@ def update_readme(projects_data):
         r'(// </span>projects &nbsp;)<span[^>]*>·[^<]*</span>',
         rf'\1<span style="font-size:13px;font-weight:400;color:#444">· {count} repos · {total_fmt} lines</span>',
         content
+    )
+
+    # Owner, 2026-12-02: the tech stack box and the projects table are off the README; only the two totals show.
+    # Rewritten between its markers on every run, so the numbers stay current.
+    stats = build_project_stats(count, total_fmt)
+    content = re.sub(
+        re.escape(PROJECT_STATS_START) + r".*?" + re.escape(PROJECT_STATS_END),
+        lambda _m: stats, content, flags=re.S, count=1,
     )
 
     with open(readme_path, "w") as f:
