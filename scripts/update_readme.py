@@ -804,26 +804,20 @@ def update_header_bio(repo_root="."):
 
 
 def write_projects_json(projects_data):
-    """Write projects data as JSON to the website directory."""
+    """Write privacy-safe aggregate project stats to the public website."""
     output_path = os.path.join(WEBSITE_DIR, "projects.json")
-    records = []
-    for p in projects_data:
-        rec = {
-            "repo":      p["repo"],
-            "name":      p.get("display_repo", p["repo"]),
-            "emoji":     p["emoji"],
-            "desc":      p["desc"],
-            "stack":     p["stack"],
-            "lines":     p["lines_fmt"],
-            "lines_raw": p["lines_raw"],
-        }
-        if p.get("preview"):
-            rec["preview"] = p["preview"]
-        records.append(rec)
+    language_names = {"JavaScript", "TypeScript", "Python", "Rust", "Shell", "Swift", "HTML", "CSS", "Go", "Java"}
+    languages = {item for p in projects_data for item in p.get("stack", []) if item in language_names}
+    stats = {
+        "projects": len(projects_data),
+        "lines_raw": sum(p.get("lines_raw", 0) for p in projects_data),
+        "languages": len(languages),
+    }
     try:
         with open(output_path, "w") as f:
-            json.dump(records, f, indent=2, ensure_ascii=False)
-        print(f"Wrote {output_path} ({len(records)} projects)")
+            json.dump(stats, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"Wrote {output_path} ({stats['projects']} aggregate projects; private metadata omitted)")
     except OSError as e:
         print(f"  Could not write {output_path}: {e}")
 
@@ -898,4 +892,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
