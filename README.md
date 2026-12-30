@@ -43,7 +43,7 @@
 <div style="padding:14px 20px">
 <!-- PROJECT-STATS:START -->
 <img src="https://img.shields.io/badge/22%20projects-000000?style=flat-square" height="34" alt="22 projects" />&nbsp;&nbsp;
-<img src="https://img.shields.io/badge/~1.91M%20lines%20of%20code-000000?style=flat-square" height="34" alt="~1.91M lines of code" />
+<img src="https://img.shields.io/badge/~876K%20lines%20of%20code-000000?style=flat-square" height="34" alt="~876K lines of code" />
 <!-- PROJECT-STATS:END -->
 </div>
 
